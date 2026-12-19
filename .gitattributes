@@ -1,3 +1,5 @@
 *.bat text eol=crlf
 *.command text eol=lf
 *.py text eol=lf
+*.jar binary
+gradlew text eol=lf

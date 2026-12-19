@@ -1,0 +1,27 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'io.github.antiafk'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.antiafk'
+        minSdk 24          // 화면 대신 누르기(제스처) 기능이 안드로이드 7.0부터 있음
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
