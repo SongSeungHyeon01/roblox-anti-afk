@@ -7,6 +7,17 @@
 - 게임 안에 아무것도 설치하거나 주입하지 않습니다. 사람이 누르는 것과 같은 방식입니다.
 - **개인정보를 수집하지 않고, 인터넷으로 아무것도 보내지 않습니다.** → [근거와 확인 방법](PRIVACY.md)
 
+## ⬇️ 바로 받기 (누르면 바로 다운로드)
+
+| 내 기기 | 다운로드 |
+|---|---|
+| 🪟 **윈도우 PC** | [**⬇️ 윈도우용 받기** (zip)](https://github.com/SongSeungHyeon01/roblox-anti-afk/releases/latest/download/anti-afk-windows.zip) |
+| 🍎 **맥** | [**⬇️ 맥용 받기** (zip)](https://github.com/SongSeungHyeon01/roblox-anti-afk/releases/latest/download/anti-afk-mac.zip) |
+| 🤖 **안드로이드 폰·탭** | [**⬇️ 안드로이드 앱 받기** (apk)](https://github.com/SongSeungHyeon01/roblox-anti-afk/releases/latest/download/anti-afk-android.apk) |
+| 📱 아이폰·아이패드 | 받을 파일 없음 → [가능한 방법 보기](mobile/아이폰_아이패드.md) |
+
+받은 다음 할 일은 아래 기기별 설명을 보세요.
+
 ## 내 기기에 맞는 방법 고르기
 
 | 기기 | 방법 | 자동 반복 | 시험 여부 |
@@ -16,7 +27,7 @@
 | 🤖 안드로이드 폰·탭 | [**ON/OFF 버튼 앱**](mobile/안드로이드.md) — 버튼 하나로 켜고 끄기 | ✅ | ⚠️ 에뮬레이터에서 확인, 실제 폰은 아직 |
 | 📱 아이폰·아이패드 | [방법 안내](mobile/아이폰_아이패드.md) | ❌ 애플이 막아 둬서 앱으로 만들 수 없음 | — |
 
-먼저 이 페이지 위쪽의 초록색 **Code → Download ZIP** 으로 받아서 압축을 풀어 두세요.
+윈도우·맥은 위 **바로 받기**에서 받은 zip 파일을 압축 풀어 두세요.
 
 ---
 
@@ -49,7 +60,7 @@
 
 ## 🤖 안드로이드 / 📱 아이폰·아이패드
 
-- 안드로이드: [Releases](https://github.com/SongSeungHyeon01/roblox-anti-afk/releases/latest)에서 `anti-afk-android.apk`를 받아 설치하면, 게임 위에 **ON/OFF 버튼**이 떠 있습니다. 빈 곳에 두고 누르면 켜지고, 다시 누르면 꺼집니다. → [설치·사용법](mobile/안드로이드.md)
+- 안드로이드: [⬇️ 앱 받기](https://github.com/SongSeungHyeon01/roblox-anti-afk/releases/latest/download/anti-afk-android.apk)로 받아 설치하면, 게임 위에 **ON/OFF 버튼**이 떠 있습니다. 빈 곳에 두고 누르면 켜지고, 다시 누르면 꺼집니다. → [설치·사용법](mobile/안드로이드.md)
 - 아이폰·아이패드: [가능한 방법과 한계](mobile/아이폰_아이패드.md)
 
 ---
