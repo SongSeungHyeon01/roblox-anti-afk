@@ -14,7 +14,6 @@
 | 🪟 **윈도우 PC** | [**⬇️ 윈도우용 받기** (zip)](https://github.com/SongSeungHyeon01/roblox-anti-afk/releases/latest/download/anti-afk-windows.zip) |
 | 🍎 **맥** | [**⬇️ 맥용 받기** (zip)](https://github.com/SongSeungHyeon01/roblox-anti-afk/releases/latest/download/anti-afk-mac.zip) |
 | 🤖 **안드로이드 폰·탭** | [**⬇️ 안드로이드 앱 받기** (apk)](https://github.com/SongSeungHyeon01/roblox-anti-afk/releases/latest/download/anti-afk-android.apk) |
-| 📱 아이폰·아이패드 | 받을 파일 없음 → [가능한 방법 보기](mobile/아이폰_아이패드.md) |
 
 받은 다음 할 일은 아래 기기별 설명을 보세요.
 
@@ -25,7 +24,6 @@
 | 🪟 윈도우 PC | [`windows`](windows) 폴더 스크립트 | ✅ | ✅ 60분 동안 한 번도 안 내려감 |
 | 🍎 맥 | [`mac`](mac) 폴더 스크립트 | ✅ | ⚠️ 실제 맥에서는 아직 시험 안 함 |
 | 🤖 안드로이드 폰·탭 | [**ON/OFF 버튼 앱**](mobile/안드로이드.md) — 버튼 하나로 켜고 끄기 | ✅ | ⚠️ 에뮬레이터에서 확인, 실제 폰은 아직 |
-| 📱 아이폰·아이패드 | [방법 안내](mobile/아이폰_아이패드.md) | ❌ 애플이 막아 둬서 앱으로 만들 수 없음 | — |
 
 윈도우·맥은 위 **바로 받기**에서 받은 zip 파일을 압축 풀어 두세요.
 
@@ -58,10 +56,11 @@
 - 로블록스 창은 **최소화하지 마세요.** 다른 창 뒤에 있는 건 괜찮습니다.
 - 시험용으로 한 번만 눌러 보기: `python3 roblox_anti_afk_mac.py --once`
 
-## 🤖 안드로이드 / 📱 아이폰·아이패드
+## 🤖 안드로이드
 
-- 안드로이드: [⬇️ 앱 받기](https://github.com/SongSeungHyeon01/roblox-anti-afk/releases/latest/download/anti-afk-android.apk)로 받아 설치하면, 게임 위에 **ON/OFF 버튼**이 떠 있습니다. 빈 곳에 두고 누르면 켜지고, 다시 누르면 꺼집니다. → [설치·사용법](mobile/안드로이드.md)
-- 아이폰·아이패드: [가능한 방법과 한계](mobile/아이폰_아이패드.md)
+[⬇️ 앱 받기](https://github.com/SongSeungHyeon01/roblox-anti-afk/releases/latest/download/anti-afk-android.apk)로 받아 설치하면, 게임 위에 **ON/OFF 버튼**이 떠 있습니다. 빈 곳에 두고 누르면 켜지고, 다시 누르면 꺼집니다. → [설치·사용법](mobile/안드로이드.md)
+
+> 아이폰·아이패드는 지금은 지원하지 않습니다.
 
 ---
 
