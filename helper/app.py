@@ -75,18 +75,16 @@ TEXT = {
     "ko": {
         "other": "English", "title": "로블록스 도우미", "off_on": ("꺼짐", "켜짐"),
         "found": "로블록스 켜져 있음", "notfound": "로블록스가 안 켜져 있어요",
-        "afk": "잠수 방지", "afk_line": "{v}마다 카메라 키를 눌러요", "minutes": "{v:g}분",
-        "fish": "자동 낚시", "fish_line": "낚싯대를 들고 {k} 키를 눌러도 켜져요",
-        "pearls": "공허의 진주 {n}개", "pearls_new": "이번에 {n}개 낚음",
-        "swap": "무기 자동 교체", "swap_line": "{v}마다 고른 번호를 눌러요. {k} 키로도 켜져요", "seconds": "{v:g}초",
+        "every": "간격", "key": "단축키", "minutes": "{v:g}분", "seconds": "{v:g}초",
+        "afk": "잠수 방지", "fish": "자동 낚시", "swap": "무기 자동 교체",
+        "pearls": "공허의 진주", "pearls_new": "이번에 +{n}",
     },
     "en": {
         "other": "한국어", "title": "Roblox Helper", "off_on": ("Off", "On"),
         "found": "Roblox is running", "notfound": "Roblox is not running",
-        "afk": "Anti-AFK", "afk_line": "Taps a camera key every {v}", "minutes": "{v:g} min",
-        "fish": "Auto fishing", "fish_line": "Hold the rod, then press {k} or turn it on here",
-        "pearls": "{n} Void Pearls", "pearls_new": "{n} caught this time",
-        "swap": "Auto weapon swap", "swap_line": "Presses the picked numbers every {v}, or press {k}", "seconds": "{v:g} sec",
+        "every": "Interval", "key": "Hotkey", "minutes": "{v:g} min", "seconds": "{v:g} sec",
+        "afk": "Anti-AFK", "fish": "Auto fishing", "swap": "Auto weapon swap",
+        "pearls": "Void Pearls", "pearls_new": "+{n} this time",
     },
 }
 
@@ -298,14 +296,14 @@ class App:
         saved = st.get("slots")
         saved = saved if isinstance(saved, list) else []
         self.slot_vars = {s: tk.BooleanVar(value=s in saved) for s in ws.SLOT_KEYS}
-        self.logs = []          # 원래(한국어) 기록. 언어를 바꾸면 다시 번역해서 보여 줌
+        self.last_log = ""      # 원래(한국어) 기록. 언어를 바꾸면 다시 번역해서 보여 줌
         self.last_state = None
 
         self.engine = Engine(self.swap_iv.get(), self.afk_min.get(), self.picked())
         self.engine.keys = dict(self.keys)
         self.build()
-        self.engine.start()
         ui_log("준비 완료.")
+        self.engine.start()   # 단축키가 겹친다는 안내가 "준비 완료"에 덮이지 않게 나중에 켠다
         root.protocol("WM_DELETE_WINDOW", self.close)
         root.after(100, self.pump)
 
@@ -324,74 +322,74 @@ class App:
 
         root.title(t("title"))
         root.configure(bg=ui.PAPER)
+        page = tk.Frame(root, bg=ui.PAPER)
+        page.pack(padx=px(16), pady=(px(16), px(12)))
+        tk.Frame(page, bg=ui.PAPER, width=px(348)).pack()   # 창 너비를 고정한다
 
-        def part(name, var):
-            """기능 하나: 이름과 켜짐/꺼짐, 그 아래 설명 문장이 들어갈 자리."""
-            box = tk.Frame(root, bg=ui.PAPER)
-            box.pack(fill="x", padx=px(20), pady=(px(16), px(12)))
-            row = tk.Frame(box, bg=ui.PAPER)
-            row.pack(fill="x")
-            tk.Label(row, text=t(name), bg=ui.PAPER, fg=ui.INK, font=ui.font(12, "bold"), bd=0, padx=0).pack(side="left")
-            ui.OnOff(row, var, words["off_on"], lambda: commands.put((name, var.get())), px).pack(side="right")
+        def card(name, var):
+            """기능 하나: 이름과 스위치, 그 아래 값들이 들어갈 묶음."""
+            box = ui.Card(page, px)
+            box.pack(fill="x", pady=(0, px(8)))
+            row = box.row(12, 12)
+            ui.text(row, px, t(name), 14, ui.INK, "bold").pack(side="left")
+            state = ui.text(row, px, "")
+            ui.OnOff(row, var, words["off_on"], state, lambda: commands.put((name, var.get())), px).pack(side="right")
+            state.pack(side="right", padx=(0, px(10)))
+            box.rule()
             return box
 
-        def rule():
-            tk.Frame(root, bg=ui.LINE, height=1).pack(fill="x", padx=px(20))
+        def setting(box, name, value, options, choose, bottom=0):
+            row = box.row(8, bottom)
+            ui.text(row, px, t(name), color=ui.SOFT).pack(side="left")
+            ui.Choice(row, value, options, choose, px).pack(side="right")
 
-        def value(var, choices, unit):
+        def interval(box, var, choices, unit, bottom):
             def choose(v):
                 var.set(v)
                 self.push_settings()
                 self.build()
-            return lambda row: ui.Choice(row, t(unit, v=var.get()), [(t(unit, v=c), c) for c in choices], choose)
+            setting(box, "every", t(unit, v=var.get()), [(t(unit, v=c), c) for c in choices], choose, bottom)
 
-        def key(action):
-            return lambda row: ui.Choice(row, self.keys[action], [(k, k) for k in FKEYS],
-                                         lambda k: self.set_key(action, k))
+        def hotkey(box, action):
+            setting(box, "key", self.keys[action], [(k, k) for k in FKEYS], lambda k: self.set_key(action, k))
 
-        def pearls(row):
-            digits = root.register(lambda s: s == "" or (s.isascii() and s.isdigit() and len(s) <= 9))
-            e = tk.Entry(row, textvariable=self.pearls, justify="center", bg=ui.PAPER, fg=ui.INK, relief="flat", bd=0,
-                         insertbackground=ui.INK, font=ui.font(10, "bold", "underline"), highlightthickness=1,
-                         highlightbackground=ui.PAPER, highlightcolor=ui.INK,
-                         validate="key", validatecommand=(digits, "%P"))
-            self.pearl_entry = e
-            e.bind("<FocusOut>", lambda _: self.push_settings())
-            e.bind("<Return>", lambda _: root.focus_set())   # 엔터를 누르면 입력을 마치고 저장
-            e.bind("<KeyRelease>", lambda _: self.show_pearls())
-            return e
+        interval(card("afk", self.afk_var), self.afk_min, MINUTES, "minutes", 10)
 
-        box = part("afk", self.afk_var)
-        ui.sentence(box, words["afk_line"], {"v": value(self.afk_min, MINUTES, "minutes")}).pack(anchor="w", pady=(px(4), 0))
-        rule()
-
-        box = part("fish", self.fish_var)
-        ui.sentence(box, words["fish_line"], {"k": key("fish")}).pack(anchor="w", pady=(px(4), 0))
-        line = ui.sentence(box, words["pearls"], {"n": pearls})
-        line.pack(anchor="w", pady=(px(4), 0))
-        self.pearl_note = tk.Label(line, bg=ui.PAPER, fg=ui.GREEN, font=ui.font(10), bd=0)
-        self.pearl_note.pack(side="left", padx=(px(12), 0))
+        box = card("fish", self.fish_var)
+        hotkey(box, "fish")
+        row = box.row(8, 10)
+        ui.text(row, px, t("pearls"), color=ui.SOFT).pack(side="left")
+        digits = root.register(lambda s: s == "" or (s.isascii() and s.isdigit() and len(s) <= 9))
+        e = self.pearl_entry = tk.Entry(
+            row, textvariable=self.pearls, justify="right", bg=ui.FIELD, fg=ui.INK, relief="flat", bd=px(4),
+            insertbackground=ui.INK, font=ui.font(px, 14, "bold"), highlightthickness=1,
+            highlightbackground=ui.EDGE, highlightcolor=ui.BLUE, validate="key", validatecommand=(digits, "%P"))
+        e.bind("<FocusOut>", lambda _: self.push_settings())
+        e.bind("<Return>", lambda _: root.focus_set())   # 엔터를 누르면 입력을 마치고 저장
+        e.bind("<KeyRelease>", lambda _: self.show_pearls())
+        e.pack(side="right")
+        self.pearl_note = ui.text(row, px, "", color=ui.BLUE)
+        self.pearl_note.pack(side="right", padx=(0, px(8)))
         self.show_pearls()
-        rule()
 
-        box = part("swap", self.swap_var)
-        ui.sentence(box, words["swap_line"], {"v": value(self.swap_iv, SECONDS, "seconds"), "k": key("swap")}).pack(
-            anchor="w", pady=(px(4), 0))
-        row = tk.Frame(box, bg=ui.PAPER)
-        row.pack(fill="x", pady=(px(8), 0))
+        box = card("swap", self.swap_var)
+        hotkey(box, "swap")
+        interval(box, self.swap_iv, SECONDS, "seconds", 0)
+        row = box.row(10, 14)
         for i, s in enumerate(ws.SLOT_KEYS):
-            ui.Slot(row, s, self.slot_vars[s], self.slots_changed, px).pack(side="left", padx=(0, px(4)))
-        rule()
+            row.columnconfigure(i, weight=1, uniform="slot")
+            ui.Slot(row, s, self.slot_vars[s], self.slots_changed, px).grid(row=0, column=i)
 
-        self.logbox = tk.Text(root, height=4, width=52, state="disabled", bg=ui.PAPER, fg=ui.SOFT, relief="flat", bd=0,
-                              highlightthickness=0, font=ui.font(9), cursor="arrow", takefocus=0)
-        self.logbox.pack(fill="x", padx=px(20), pady=px(12))
-        foot = tk.Frame(root, bg=ui.PAPER)
-        foot.pack(fill="x", padx=px(20), pady=(0, px(12)))
-        self.status = tk.Label(foot, bg=ui.PAPER, font=ui.font(9), bd=0, padx=0)
+        # 마지막 기록. 긴 안내도 잘리지 않게 두 줄 자리를 늘 비워 둔다 (창 크기가 들썩이지 않음)
+        self.logline = tk.Label(page, bg=ui.PAPER, fg=ui.SOFT, font=ui.font(px, 12), bd=0, padx=0, pady=0,
+                                justify="left", anchor="nw", height=2, wraplength=px(344))
+        self.logline.pack(fill="x", padx=px(2), pady=(px(4), px(4)))
+        foot = tk.Frame(page, bg=ui.PAPER)
+        foot.pack(fill="x", padx=px(2))
+        self.status = ui.text(foot, px, "", 12)
         self.status.pack(side="left")
-        ui.Press(foot, self.other_lang, text=t("other"), fg=ui.SOFT, font=ui.font(9, "underline")).pack(side="right")
-        self.redraw_logs()
+        ui.Link(foot, t("other"), self.other_lang, px).pack(side="right")
+        self.show_log()
         self.show_state(self.last_state or {"swap": False, "afk": False, "fish": False, "roblox": False})
 
     def picked(self):
@@ -405,7 +403,7 @@ class App:
         return int(self.pearls.get() or 0)
 
     def show_pearls(self):
-        self.pearl_entry.configure(width=max(3, len(self.pearls.get()) + 1))
+        self.pearl_entry.configure(width=max(4, len(self.pearls.get()) + 1))
         self.pearl_note.configure(text=self.t("pearls_new", n=self.pearls_new) if self.pearls_new else "")
 
     def add_pearls(self, n):
@@ -438,21 +436,8 @@ class App:
         save_settings({"swap_interval": iv, "afk_minutes": mins, "lang": self.lang, "keys": self.keys,
                        "slots": self.picked(), "pearls": self.pearl_total()})
 
-    def show_line(self, raw):
-        self.logbox.configure(state="normal")
-        first = self.logbox.index("end-1c") == "1.0"
-        self.logbox.insert("end", ("" if first else "\n") + translate(raw, self.lang))
-        if int(self.logbox.index("end-1c").split(".")[0]) > 300:   # 오래 켜 두어도 창이 무거워지지 않게
-            self.logbox.delete("1.0", "101.0")
-        self.logbox.see("end")
-        self.logbox.configure(state="disabled")
-
-    def redraw_logs(self):
-        self.logbox.configure(state="normal")
-        self.logbox.delete("1.0", "end")
-        self.logbox.configure(state="disabled")
-        for raw in self.logs:
-            self.show_line(raw)
+    def show_log(self):
+        self.logline.configure(text=translate(self.last_log, self.lang))
 
     def show_state(self, data):
         self.swap_var.set(data["swap"])
@@ -466,8 +451,8 @@ class App:
             while True:
                 kind, data = ui_events.get_nowait()
                 if kind == "log":
-                    self.logs = (self.logs + [data])[-200:]
-                    self.show_line(data)
+                    self.last_log = data
+                    self.show_log()
                 elif kind == "state":
                     self.last_state = data
                     self.show_state(data)

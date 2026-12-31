@@ -194,8 +194,8 @@ class Fisher(threading.Thread):
 
     def give_up(self, why):
         self.on = False
-        self.log(why)
         self.log("■ 자동 낚시 꺼짐")
+        self.log(why)   # 창에는 마지막 기록만 보이므로 이유를 나중에 쓴다
         return False
 
     # ── 한 단계씩 ──
