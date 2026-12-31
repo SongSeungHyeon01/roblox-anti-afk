@@ -125,24 +125,16 @@ def seconds_since_user_input():
 
 
 def bring_to_front(hwnd):
-    """윈도우는 백그라운드 프로그램이 창을 앞으로 가져오는 걸 막기 때문에,
-    지금 맨 앞 창의 입력 스레드에 잠깐 붙었다가 떼는 방식으로 우회한다."""
-    fg = user32.GetForegroundWindow()
-    if fg == hwnd:
-        return True
-    this_tid = kernel32.GetCurrentThreadId()
-    fg_tid = user32.GetWindowThreadProcessId(fg, None) if fg else 0
-    attached = False
-    if fg_tid and fg_tid != this_tid:
-        attached = bool(user32.AttachThreadInput(this_tid, fg_tid, True))
-    try:
-        user32.BringWindowToTop(hwnd)
+    """윈도우는 방금 입력을 만든 프로그램에게만 창을 앞으로 가져오게 해 준다.
+    그래서 움직임 없는 빈 마우스 입력을 한 번 보낸 뒤 요청한다. (다른 창의 입력
+    스레드에 붙는 방식은 그 창이 멈추면 이 프로그램까지 같이 멈출 수 있어 쓰지 않는다)"""
+    for _ in range(3):
+        if user32.GetForegroundWindow() == hwnd:
+            return True
+        empty = INPUT(type=0)   # 0 = 마우스, 이동량 0
+        user32.SendInput(1, ctypes.byref(empty), ctypes.sizeof(INPUT))
         user32.SetForegroundWindow(hwnd)
-        user32.SetFocus(hwnd)
-    finally:
-        if attached:
-            user32.AttachThreadInput(this_tid, fg_tid, False)
-    time.sleep(0.15)
+        time.sleep(0.15)
     return user32.GetForegroundWindow() == hwnd
 
 

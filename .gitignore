@@ -9,3 +9,10 @@ android/build/
 android/app/build/
 android/local.properties
 *.apk
+helper/settings.json
+helper/build/
+helper/dist/
+*.spec
+release/
+*.exe
+helper/rod.png

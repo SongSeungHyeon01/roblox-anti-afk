@@ -21,7 +21,8 @@
 
 | 내 기기 | 다운로드 |
 |---|---|
-| 🪟 **윈도우 PC** | [**⬇️ 윈도우용 받기** (zip)](https://github.com/SongSeungHyeon01/roblox-anti-afk/releases/latest/download/anti-afk-windows.zip) |
+| 🎣 **윈도우 PC (도우미)** | [**⬇️ 로블록스 도우미 받기** (exe)](https://github.com/SongSeungHyeon01/roblox-anti-afk/releases/latest/download/RobloxHelper.exe)<br>잠수 방지 + 자동 낚시 + 무기 자동 교체, 설치 없이 실행 |
+| 🪟 **윈도우 PC (잠수 방지만)** | [**⬇️ 윈도우용 받기** (zip)](https://github.com/SongSeungHyeon01/roblox-anti-afk/releases/latest/download/anti-afk-windows.zip) |
 | 🍎 **맥** | [**⬇️ 맥용 받기** (zip)](https://github.com/SongSeungHyeon01/roblox-anti-afk/releases/latest/download/anti-afk-mac.zip) |
 | 🤖 **안드로이드 폰·탭** | [**⬇️ 안드로이드 앱 받기** (apk)](https://github.com/SongSeungHyeon01/roblox-anti-afk/releases/latest/download/anti-afk-android.apk) |
 
@@ -33,6 +34,7 @@
 
 | 기기 | 방법 | 시험 여부 |
 |---|---|---|
+| 🎣 윈도우 도우미 | [`helper`](helper) 폴더, `RobloxHelper.exe` | ✅ 자동 낚시·무기 교체를 PC 한 대에서 확인 |
 | 🪟 윈도우 PC | [`windows`](windows) 폴더 스크립트 | ✅ 60분 동안 한 번도 안 내려감 |
 | 🍎 맥 | [`mac`](mac) 폴더 스크립트 | ⚠️ 실제 맥에서는 아직 시험 안 함 |
 | 🤖 안드로이드 | [ON/OFF 버튼 앱](mobile/안드로이드.md) | ⚠️ 에뮬레이터에서만 확인 |
@@ -43,7 +45,46 @@
 
 ---
 
-## 🪟 윈도우
+## 🎣 로블록스 도우미 (윈도우)
+
+잠수 방지, 자동 낚시, 무기 자동 교체를 한 창에서 켜고 끕니다. Python을 설치하지 않아도 됩니다.
+
+### 켜기
+
+1. [⬇️ RobloxHelper.exe](https://github.com/SongSeungHyeon01/roblox-anti-afk/releases/latest/download/RobloxHelper.exe)를 받아 **새 폴더에 넣고** 더블클릭합니다.
+   설정이 exe 옆에 저장되기 때문에 폴더를 따로 만드는 게 좋습니다.
+
+2. "Windows의 PC 보호" 경고가 뜰 수 있습니다. 서명하지 않은 개인 제작 프로그램이라 나오는 경고입니다.
+   이 저장소에서 받은 파일이 맞으면 **추가 정보 → 실행**을 누르세요.
+
+### 기능
+
+| 기능 | 쓰는 방법 |
+|---|---|
+| **잠수 방지** | 창에서 **꺼짐**을 눌러 켭니다. 약 8분마다 카메라 키를 누릅니다. |
+| **자동 낚시** (F7) | 낚싯대를 **손에 들고** 물을 보면서 켭니다. 처음 한 번 낚싯대 모양을 기억합니다. |
+| **무기 자동 교체** (F1) | 바꿔 들 번호를 2개 이상 고르고 켭니다. |
+
+- 밑줄 친 글자(8분, 0.1초, F1, F7)를 누르면 간격과 단축키를 바꿀 수 있습니다.
+
+- **공허의 진주** 숫자에 지금 가진 개수를 적어 두면, 자동 낚시로 낚을 때마다 더해 줍니다.
+  쓴 진주나 직접 낚은 진주는 반영되지 않습니다.
+
+### 알아 두기
+
+- 자동 낚시와 무기 교체는 **로블록스가 맨 앞 창일 때만** 움직입니다.
+
+- 낚시할 때 커서가 게임 밖에 있으면 던질 때와 연타할 때만 잠깐 가져갔다가 돌려놓습니다.
+
+- 벽에 붙어 있으면 낚시가 안 됩니다. 벽에서 떨어져서 켜세요.
+
+- **창을 닫으면** 모두 꺼집니다.
+
+<br>
+
+---
+
+## 🪟 윈도우 (잠수 방지만)
 
 ### 준비물
 
